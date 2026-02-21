@@ -1,0 +1,5 @@
+claude-agent-sdk==0.1.39
+tavily-python==0.7.21
+httpx==0.28.1
+python-dotenv==1.0.1
+streamlit>=1.40.0
