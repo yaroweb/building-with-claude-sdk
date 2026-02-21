@@ -92,20 +92,22 @@ python research_agent_unified.py              # All modes in one menu
 ## Web UI Overview
 
 ```
-┌─────────────────────┬──────────────────────────────────────────────┐
-│  🔬 Research Agent  │  Chat Area                                   │
-│  ─────────────────  │                                              │
-│  📂 protein_digest… │  [User] Find papers on mRNA vaccines         │
-│    📄 paper1.pdf    │                                              │
-│    📄 paper2.pdf    │  [Agent]                                     │
-│  📂 mRNA_vaccines…  │   🔍 Searching: mRNA vaccine mechanisms      │
-│    📄 paper3.pdf    │   📥 Downloading PDFs → mRNA_vaccines_…      │
-│                     │                                              │
-│  Papers    Queries  │   ### Overview                               │
-│     12        4     │   mRNA vaccines work by…                     │
-│                     │                                              │
-│  [Clear Chat]       │  [Type your research question…]       [→]   │
-└─────────────────────┴──────────────────────────────────────────────┘
+┌──────────────────────┬─────────────────────────────────────────────────┐
+│  🔬 Research Agent   │  Chat Area                                      │
+│  ──────────────────  │                                                 │
+│  📂 security_Linux…  │  [User] Kali Linux pentest techniques 2025      │
+│    📄 S3-SECURITY-…  │                                                 │
+│    📄 pentest-bri…   │  [Agent]                                        │
+│  📂 Onboarding_k8s…  │   🔍 Searching: Kali Linux pentest 2025         │
+│    📄 whitepaper-…   │   🔍 Searching: CVE-2024-1086 privilege escal…  │
+│    📄 terraform-k8…  │   📥 Downloading PDFs → security_Linux_Kali_…   │
+│    📄 ovhcloud-k8s…  │                                                 │
+│                      │   ### Overview                                  │
+│  Papers    Queries   │   Kali Linux 2025.4 ships 600+ tools covering   │
+│     11        2      │   exploitation, recon, wireless & cloud…        │
+│                      │                                                 │
+│  [Clear Chat]        │  [Type your research question…]          [→]   │
+└──────────────────────┴─────────────────────────────────────────────────┘
 ```
 
 ---
