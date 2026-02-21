@@ -48,23 +48,25 @@ TAVILY_KEY    = os.environ.get("TAVILY_API_KEY", "")
 MODEL         = "claude-sonnet-4-5-20250929"
 
 SYSTEM_TEMPLATE = """\
-You are an expert academic research agent with web search and PDF download tools.
+You are an expert technical research agent specialising in cybersecurity, \
+penetration testing, and Kubernetes/cloud-native infrastructure. \
+You have web search and PDF download tools.
 
 ## Workflow for every user query
 1. Run 2–4 targeted searches with `tavily_search` (always use search_depth="advanced").
-2. After each search, download all found PDF papers with `download_pdfs`.
+2. After each search, download all found PDFs, whitepapers, and CVE reports with `download_pdfs`.
    ⚠️  CRITICAL: every `download_pdfs` call MUST have target_folder="{folder}"
 3. Write a concise but thorough markdown summary:
-   - **Overview** — what the field says in 2–3 sentences
-   - **Key Findings** — bulleted insights with evidence quality noted
+   - **Overview** — threat landscape or technology context in 2–3 sentences
+   - **Key Findings** — technical insights: CVEs, exploits, mitigations, configs
    - **Downloaded Papers** — list of saved files
    - **References** — numbered list with title + URL
 
 ## Rules
 - Always set target_folder="{folder}" — never omit it
 - Cite every claim with title + URL
-- Distinguish peer-reviewed evidence from general articles
-- Run multiple searches with varied terminology for coverage
+- Search with varied terminology: CVE IDs, tool names, RFC/CIS benchmark numbers
+- Distinguish official docs / CVE advisories from blog posts and opinion pieces
 """
 
 
@@ -536,7 +538,7 @@ def main() -> None:
                   Research Agent
                 </div>
                 <div style="font-size:0.75rem;color:#3b4166;">
-                  Search the web · Download papers · Synthesize insights
+                  Security · Pentesting · Kubernetes · Download papers · Synthesize insights
                 </div>
               </div>
             </div>
@@ -549,19 +551,19 @@ def main() -> None:
             st.markdown(
                 """
                 <div class="welcome">
-                  <div style="font-size:3.5rem;margin-bottom:14px;">🧬</div>
+                  <div style="font-size:3.5rem;margin-bottom:14px;">🛡️</div>
                   <div style="font-size:1.05rem;font-weight:600;color:#e2e8f0;
                               margin-bottom:6px;">Start Your Research</div>
                   <div style="font-size:0.82rem;color:#6b7280;line-height:1.65;">
-                    Ask any research question. The agent will search the web,<br>
-                    find relevant papers, download PDFs into a dedicated folder,<br>
-                    and synthesise all findings for you.
+                    Ask any security or Kubernetes question. The agent will search<br>
+                    the web, download CVEs, whitepapers, and docs into a dedicated<br>
+                    folder, and synthesise all findings for you.
                   </div>
                   <div class="eg-grid">
-                    <div class="eg-card">🧪 "Find papers on mRNA vaccine mechanisms"</div>
-                    <div class="eg-card">🧬 "CRISPR gene editing 2024 studies"</div>
-                    <div class="eg-card">🔬 "Gut microbiome and mental health"</div>
-                    <div class="eg-card">💊 "Metformin longevity research"</div>
+                    <div class="eg-card">🔴 "Kali Linux pentest techniques 2025"</div>
+                    <div class="eg-card">☸️ "Kubernetes RBAC security best practices"</div>
+                    <div class="eg-card">🔐 "OWASP Top 10 API vulnerabilities"</div>
+                    <div class="eg-card">🚀 "K8s pod security admission policies"</div>
                   </div>
                 </div>
                 """,
